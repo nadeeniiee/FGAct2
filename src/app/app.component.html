@@ -1,0 +1,22 @@
+<div class="order-card">
+  <h1>Order Card</h1>
+
+  <p>Recipe Name: <span style='font-weight: 300'>{{ recipeName || 'N/A' }}</span></p>
+  <p>Orders: <span style='font-weight: 300'>{{ orders !== null ? orders : 'N/A' }}</span></p>
+  <p>Ingredients: <span style='font-weight: 300'>{{ mainIngredients || 'N/A' }}</span></p>
+
+  <hr>
+
+  <input type="text" placeholder="Recipe name" [value]="recipeName" readonly>
+  <input type="text" placeholder="Number of orders" [value]="orders !== null ? orders : ''" readonly>
+  <input type="text" placeholder="Ingredients" [value]="mainIngredients" readonly>
+
+  <hr>
+
+  <input #newName type="text" placeholder="Enter new recipe name">
+  <input #newOrders type="number" placeholder="Enter number of orders">
+  <input #newIngredients type="text" placeholder="Enter ingredients">
+  <div class = 'press'><button (click)="updateRecipe(newName.value, newOrders.value, newIngredients.value)">
+    Update Recipe
+  </button></div>
+</div>
